@@ -66,13 +66,13 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
         .head('/')
         .expect(302)
-        .expect('Location', 'http://google.com')
+        .expect('Location', 'https://google.com')
         .expect(utils.shouldNotHaveBody())
         .end(done)
     })
