@@ -132,15 +132,15 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect(301, 'http://google.com');
+        res.redirect(301, 'https://google.com');
       });
 
       request(app)
       .get('/')
       .set('Accept', 'text/html')
       .expect('Content-Type', /html/)
-      .expect('Location', 'http://google.com')
-      .expect(301, '<!DOCTYPE html><head><title>Moved Permanently</title></head><body><p>Moved Permanently. Redirecting to http://google.com</p></body>', done);
+      .expect('Location', 'https://google.com')
+      .expect(301, '<!DOCTYPE html><head><title>Moved Permanently</title></head><body><p>Moved Permanently. Redirecting to https://google.com</p></body>', done);
     })
   })
 
