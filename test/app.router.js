@@ -305,7 +305,7 @@ describe('app.router', function () {
       var router = new express.Router({ mergeParams: true });
 
       router.get('/:action', function (req, res) {
-        var keys = Object.keys(req.params).sort();
+        var keys = Object.keys(req.params).sort((a, b) => a.localeCompare(b));
         res.send(keys.map(function (k) { return [k, req.params[k]] }));
       });
 
