@@ -112,12 +112,12 @@ describe('res', function(){
         var app = express();
 
         app.use(function(req, res){
-          res.location(new URL('http://google.com/')).end();
+          res.location(new URL('https://google.com/')).end();
         });
 
         request(app)
           .get('/')
-          .expect('Location', 'http://google.com/')
+          .expect('Location', 'https://google.com/')
           .expect(200, done);
       });
     }
