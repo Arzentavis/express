@@ -272,8 +272,8 @@ describe('res', function(){
       var app = createRedirectServerForDomain('google.com');
       testRequestedRedirect(
         app,
-        'http://google.com\\@apple.com/%e2%98%83',
-        'http://google.com\\@apple.com/%e2%98%83',
+        'https://google.com\\@apple.com/%e2%98%83',
+        'https://google.com\\@apple.com/%e2%98%83',
         'google.com',
         done
       );
