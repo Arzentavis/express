@@ -149,15 +149,15 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
       .get('/')
       .set('Accept', 'text/plain, */*')
       .expect('Content-Type', /plain/)
-      .expect('Location', 'http://google.com')
-      .expect(302, 'Found. Redirecting to http://google.com', done)
+      .expect('Location', 'https://google.com')
+      .expect(302, 'Found. Redirecting to https://google.com', done)
     })
 
     it('should encode the url', function(done){
