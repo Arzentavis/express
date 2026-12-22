@@ -83,15 +83,15 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
       .get('/')
       .set('Accept', 'text/html')
       .expect('Content-Type', /html/)
-      .expect('Location', 'http://google.com')
-      .expect(302, '<!DOCTYPE html><head><title>Found</title></head><body><p>Found. Redirecting to http://google.com</p></body>', done)
+      .expect('Location', 'https://google.com')
+      .expect(302, '<!DOCTYPE html><head><title>Found</title></head><body><p>Found. Redirecting to https://google.com</p></body>', done)
     })
 
     it('should escape the url', function(done){
